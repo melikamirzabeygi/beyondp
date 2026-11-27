@@ -58,20 +58,36 @@ window.setT=function(t){
 }
 """
 
-def build(scenes, total):
+FA_CSS = """
+body{font-family:'Vazirmatn',sans-serif}
+.sc{direction:rtl}
+.h,.h2,.big,#foot .b{font-family:'Vazirmatn',sans-serif;font-weight:900;line-height:1.35}
+.h{font-size:100px}.h2{font-size:78px}.big{font-size:140px}
+.k{letter-spacing:0;font-size:36px}
+.p{font-size:46px;line-height:1.8}
+.card{font-size:42px;line-height:1.8}.card .lab{letter-spacing:0}
+.row{font-size:40px}
+#foot{direction:ltr}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+"""
+
+def build(scenes, total, lang="en"):
     body = '<div id="bg"></div><div id="glow"></div><div id="bar"></div>'
     for i, (s, e, html) in enumerate(scenes):
         last = 1 if i == len(scenes) - 1 else 0
         body += f'<div class="sc" data-s="{s}" data-e="{e}" data-last="{last}" style="opacity:0">{html}</div>'
     body += '<div id="foot"><div class="b">Beyond<span>P</span></div><div class="u">@beyondp.studio</div></div>'
-    return f"<!doctype html><html><head><meta charset='utf-8'><style>{CSS}</style></head><body>{body}<script>window.TOTAL={total};{JS}</script></body></html>"
+    return f"<!doctype html><html><head><meta charset='utf-8'><style>{CSS}{FA_CSS if lang=="fa" else ""}</style></head><body>{body}<script>window.TOTAL={total};{JS}</script></body></html>"
 
-def render(name, scenes, total, outdir, htmldir, cover_t):
-    html = build(scenes, total)
+def render(name, scenes, total, outdir, htmldir, cover_t, lang="en", audio=True):
+    html = build(scenes, total, lang)
     hp = f"{htmldir}/{name}.html"; open(hp, "w").write(html)
     mp4 = f"{outdir}/{name}.mp4"
     nframes = int(total * FPS)
-    ff = subprocess.Popen([
+    if not audio:
+        cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-vcodec", "mjpeg", "-i", "-",
+               "-c:v", "libx264", "-pix_fmt", "yuv420p", "-profile:v", "high", "-crf", "20", "-r", str(FPS), "-an", "-movflags", "+faststart", mp4]
+    ff = subprocess.Popen(cmd if not audio else [
         "ffmpeg", "-y", "-loglevel", "error",
         "-f", "image2pipe", "-framerate", str(FPS), "-vcodec", "mjpeg", "-i", "-",
         "-f", "lavfi", "-i",
