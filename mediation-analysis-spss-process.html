@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mediation Analysis in SPSS with PROCESS (Model 4) | BeyondP</title>
+<meta name="description" content="Run mediation analysis in SPSS with the PROCESS macro (Model 4): set-up, reading the a, b and indirect effects, bootstrap CIs and an APA reporting template.">
+<link rel="canonical" href="https://melikamirzabeygi.github.io/beyondp/mediation-analysis-spss-process.html">
+<meta name="theme-color" content="#0f3d34">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BeyondP Research Studio">
+<meta property="og:title" content="Mediation Analysis in SPSS with PROCESS (Model 4)">
+<meta property="og:description" content="Run mediation analysis in SPSS with the PROCESS macro (Model 4): set-up, reading the a, b and indirect effects, bootstrap CIs and an APA reporting template.">
+<meta property="og:url" content="https://melikamirzabeygi.github.io/beyondp/mediation-analysis-spss-process.html">
+<meta property="og:image" content="https://melikamirzabeygi.github.io/beyondp/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mediation Analysis in SPSS with PROCESS (Model 4)">
+<meta name="twitter:description" content="Run mediation analysis in SPSS with the PROCESS macro (Model 4): set-up, reading the a, b and indirect effects, bootstrap CIs and an APA reporting template.">
+<meta name="twitter:image" content="https://melikamirzabeygi.github.io/beyondp/assets/og.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,500;0,600;0,700;1,500&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json" id="bp-schema">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "Mediation analysis in SPSS with PROCESS: a step-by-step guide to Model 4", "description": "Run mediation analysis in SPSS with the PROCESS macro (Model 4): set-up, reading the a, b and indirect effects, bootstrap CIs and an APA reporting template.", "image": "https://melikamirzabeygi.github.io/beyondp/assets/og.png", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://melikamirzabeygi.github.io/beyondp/#founder", "name": "Melika Mirzabeygi", "url": "https://melikamirzabeygi.github.io/beyondp/about.html"}, "publisher": {"@type": "Organization", "name": "BeyondP Research Studio"}, "mainEntityOfPage": "https://melikamirzabeygi.github.io/beyondp/mediation-analysis-spss-process.html"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I do mediation analysis in SPSS without PROCESS?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can run the regressions for the a, b and c′ paths with Analyze → Regression → Linear and multiply a and b. But plain SPSS does not give a bootstrap confidence interval for the indirect effect, which is the part reviewers expect, so PROCESS or a similar tool is the practical choice."}}, {"@type": "Question", "name": "Which PROCESS model is used for mediation?", "acceptedAnswer": {"@type": "Answer", "text": "Model 4 handles simple mediation (one mediator) and parallel mediation (several mediators entered side by side). Serial mediation, where M1 affects M2, uses Model 6."}}, {"@type": "Question", "name": "Does the total effect need to be significant?", "acceptedAnswer": {"@type": "Answer", "text": "No. In the indirect-effect approach, an indirect effect can exist even when the total effect is not significant, for example when direct and indirect effects have opposite signs."}}, {"@type": "Question", "name": "How many bootstrap samples should I use?", "acceptedAnswer": {"@type": "Answer", "text": "5,000 is the most common choice and is the PROCESS default in recent versions. More samples make the interval limits more stable between runs."}}, {"@type": "Question", "name": "Can I use mediation analysis with cross-sectional data?", "acceptedAnswer": {"@type": "Answer", "text": "You can run the model, but you cannot establish temporal order from a single time point. Report the result as an indirect association and justify the direction of the paths with theory or prior longitudinal evidence."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://melikamirzabeygi.github.io/beyondp/"}, {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://melikamirzabeygi.github.io/beyondp/insights.html"}, {"@type": "ListItem", "position": 3, "name": "Mediation Analysis in SPSS with PROCESS (Model 4)", "item": "https://melikamirzabeygi.github.io/beyondp/mediation-analysis-spss-process.html"}]}]}</script>
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav"><div class="wrap">
+<a href="index.html" class="logo"><span class="mark" aria-hidden="true">p</span>BeyondP</a>
+<nav aria-label="Main"><ul id="menu"><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="about.html">About</a></li><li><a href="process.html">How it works</a></li><li><a href="insights.html" aria-current="page">Insights</a></li></ul></nav>
+<div class="navr"><a class="btn btn-primary" href="contact.html">Request a Quote</a><button class="menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button></div>
+</div></header>
+
+<main id="main">
+<section class="phero"><div class="wrap">
+<div class="crumbs"><a href="index.html">Home</a> / <a href="insights.html">Insights</a></div>
+<span class="kicker">Analysis · SPSS</span><h1>Mediation analysis in SPSS with PROCESS: a step-by-step guide to Model 4</h1><p class="lede">December 2026 · 9 min read · Melika Mirzabeygi</p>
+</div></section>
+<section style="border-top:0;padding-top:48px"><div class="wrap">
+<article class="article">
+<p>Mediation analysis in SPSS tests whether the effect of a predictor (X) on an outcome (Y) runs, at least in part, through a third variable, the mediator (M). The most common way to run it today is Andrew Hayes's PROCESS macro, Model 4, which estimates the indirect effect of X on Y through M and gives a bootstrap confidence interval for it. If that interval does not include zero, you have evidence of an indirect effect.</p>
+<p>This guide walks through the logic, the SPSS steps, how to read each part of the output, and a reporting template you can adapt for a thesis or manuscript. The worked example uses invented numbers and is labelled as such.</p>
+
+<h2>What mediation analysis answers</h2>
+<p>A simple mediation model has three paths:</p>
+<ul>
+<li><b>a path:</b> the effect of X on M.</li>
+<li><b>b path:</b> the effect of M on Y, controlling for X.</li>
+<li><b>c′ (c-prime):</b> the direct effect of X on Y, controlling for M.</li>
+</ul>
+<p>The <b>indirect effect</b> is the product a × b. The <b>total effect</b> (c) is the effect of X on Y without M in the model. In ordinary least squares regression with a continuous mediator and outcome, the pieces add up exactly: c = c′ + ab.</p>
+<p>An example from mental-health research: does perceived stigma (X) relate to depressive symptoms (Y) partly because people who feel stigmatised become more lonely (M)? The question is not only "is stigma linked to depression?" but "how much of that link travels through loneliness?"</p>
+
+<h2>Baron and Kenny's steps, and why most analysts have moved on</h2>
+<p>For decades, mediation was tested with the causal-steps approach described by Baron and Kenny in 1986 [1]: show that X predicts Y, that X predicts M, and that M predicts Y when X is controlled, then check whether the X–Y effect shrinks. Many reviewers still recognise this language.</p>
+<p>The weakness is that none of these steps tests the indirect effect itself. Preacher and Hayes proposed estimating a × b directly and building its confidence interval by bootstrapping, which does not assume that the product of two coefficients is normally distributed [2, 3]. That is what PROCESS does. A practical consequence: a significant total effect is not a prerequisite. You can find an indirect effect even when the total effect of X on Y is not significant.</p>
+
+<h2>Before you run it: design questions that matter more than the software</h2>
+<ul>
+<li><b>Temporal order.</b> Mediation is a causal claim. X should plausibly come before M, and M before Y. With cross-sectional data, describe the result as an indirect association consistent with your model, not as proof of a mechanism.</li>
+<li><b>Measurement.</b> An unreliable mediator weakens the b path. Report the reliability (for example Cronbach's alpha) of each scale.</li>
+<li><b>Confounders.</b> If something could cause both M and Y, add it as a covariate. PROCESS accepts covariates and includes them in every equation by default.</li>
+<li><b>Missing data.</b> PROCESS uses listwise deletion: any case with a missing value on any model variable is dropped. Check how many cases you lose before trusting the result.</li>
+</ul>
+
+<h2>Step-by-step: mediation analysis in SPSS with PROCESS Model 4</h2>
+<ol>
+<li>Download PROCESS from the official site, <a href="https://www.processmacro.org/" target="_blank" rel="noopener">processmacro.org</a>, and install the custom dialog file (.spd) in SPSS via <i>Extensions → Utilities → Install Custom Dialog</i> (older versions: <i>Utilities</i>). You may need to run SPSS as administrator.</li>
+<li>Open the dialog: <i>Analyze → Regression → PROCESS</i>.</li>
+<li>Move your outcome to <b>Y variable</b>, predictor to <b>X variable</b> and mediator to the <b>Mediator(s) M</b> box. Add covariates if you have them.</li>
+<li>Set <b>Model number</b> to 4 (simple or parallel mediation).</li>
+<li>Set the number of bootstrap samples to 5,000 and the confidence level to 95%. Use a fixed random seed if you want the exact same interval each time you re-run the analysis.</li>
+<li>Under <b>Options</b>, tick "Show total effect model" and "Effect size" (labelled differently in some versions) to get the standardised indirect effect.</li>
+<li>Click OK and save the output.</li>
+</ol>
+<div class="callout"><p><b>Tip:</b> the bootstrap interval changes slightly between runs unless you set a seed. State the number of bootstrap samples and the seed in your Methods section so the analysis can be reproduced.</p></div>
+
+<h2>Reading the PROCESS output</h2>
+<p>The output comes in blocks. Read them in this order:</p>
+<ol>
+<li><b>Outcome variable: M.</b> The coefficient for X here is the <b>a path</b>.</li>
+<li><b>Outcome variable: Y.</b> The coefficient for M is the <b>b path</b>; the coefficient for X is the <b>direct effect c′</b>.</li>
+<li><b>Total effect model</b> (if requested). The coefficient for X is the <b>total effect c</b>.</li>
+<li><b>Indirect effect(s) of X on Y.</b> The "Effect" column is a × b. <b>BootLLCI</b> and <b>BootULCI</b> are the lower and upper limits of the bootstrap confidence interval. If both are above zero, or both below zero, the indirect effect is statistically supported.</li>
+</ol>
+<p>Note that the indirect effect has no p-value in PROCESS. The confidence interval is the test.</p>
+
+<h2>Worked example (illustrative numbers)</h2>
+<p>Suppose 250 adults with a mental-health diagnosis completed scales for perceived stigma, loneliness and depressive symptoms. PROCESS Model 4 produces the following (invented for illustration):</p>
+<ul>
+<li>a path (stigma → loneliness): b = 0.42, SE = 0.06, p &lt; .001</li>
+<li>b path (loneliness → depression, controlling for stigma): b = 0.35, SE = 0.07, p &lt; .001</li>
+<li>direct effect c′: b = 0.21, SE = 0.08, p = .009</li>
+<li>total effect c: b = 0.36</li>
+<li>indirect effect ab = 0.15, 95% bootstrap CI [0.08, 0.22]</li>
+</ul>
+<p>Check the arithmetic: 0.42 × 0.35 = 0.147, and 0.21 + 0.147 ≈ 0.36. The interval excludes zero, so the data are consistent with loneliness carrying part of the association between stigma and depressive symptoms. Because the direct effect is also significant, stigma still relates to depression through other routes.</p>
+
+<h2>How to report mediation analysis in APA style</h2>
+<p>A template you can adapt (illustrative numbers):</p>
+<div class="callout"><p>A simple mediation analysis was conducted with the PROCESS macro for SPSS (Model 4) using 5,000 bootstrap samples. Perceived stigma was associated with higher loneliness (a = 0.42, SE = 0.06, p &lt; .001), and loneliness was associated with more depressive symptoms when controlling for stigma (b = 0.35, SE = 0.07, p &lt; .001). The indirect effect of stigma on depressive symptoms through loneliness was 0.15, 95% CI [0.08, 0.22]. The direct effect remained significant (c′ = 0.21, SE = 0.08, p = .009).</p></div>
+<p>Add a path diagram with the a, b, c and c′ coefficients. Reviewers read a figure faster than a paragraph. If your study design is cross-sectional, say so in the limitations and avoid causal verbs such as "leads to" in the abstract.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Relying on the Sobel test.</b> It assumes the indirect effect is normally distributed, which it usually is not in small and moderate samples. Bootstrap intervals are the current default.</li>
+<li><b>Calling it "full mediation".</b> A non-significant direct effect may just reflect limited power. Report the size of the direct and indirect effects instead of labelling the type of mediation.</li>
+<li><b>Ignoring lost cases.</b> Listwise deletion can quietly remove a large part of the sample. In a multicentre first-episode psychosis registry, Melika Mirzabeygi ran bootstrap mediation together with multiple imputation for this reason; if more than a few percent of cases are missing, plan how you will handle them before running PROCESS.</li>
+<li><b>Mixing up mediation and moderation.</b> A mediator explains <i>how</i> X relates to Y; a moderator changes <i>when</i> or <i>for whom</i> the relationship holds. Moderation uses PROCESS Model 1.</li>
+<li><b>Reporting only p-values.</b> Give the coefficients, standard errors and confidence intervals; see our note on <a href="statistical-vs-clinical-significance.html">statistical vs. clinical significance</a>.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>Can I do mediation analysis in SPSS without PROCESS?</h3>
+<p>Yes. You can run the regressions for the a, b and c′ paths with <i>Analyze → Regression → Linear</i> and multiply a and b. But plain SPSS does not give a bootstrap confidence interval for the indirect effect, which is the part reviewers expect, so PROCESS or a similar tool is the practical choice.</p>
+<h3>Which PROCESS model is used for mediation?</h3>
+<p>Model 4 handles simple mediation (one mediator) and parallel mediation (several mediators entered side by side). Serial mediation, where M1 affects M2, uses Model 6.</p>
+<h3>Does the total effect need to be significant?</h3>
+<p>No. In the indirect-effect approach, an indirect effect can exist even when the total effect is not significant, for example when direct and indirect effects have opposite signs.</p>
+<h3>How many bootstrap samples should I use?</h3>
+<p>5,000 is the most common choice and is the PROCESS default in recent versions. More samples make the interval limits more stable between runs.</p>
+<h3>Can I use mediation analysis with cross-sectional data?</h3>
+<p>You can run the model, but you cannot establish temporal order from a single time point. Report the result as an indirect association and justify the direction of the paths with theory or prior longitudinal evidence.</p>
+
+<h2>Need a hand with your mediation model?</h2>
+<p>BeyondP runs and reports mediation, moderation and regression models for theses and manuscripts, including missing-data handling and reviewer-ready tables. See <a href="services.html#statistical-analysis">statistical analysis</a> and <a href="services.html#advanced-modelling">advanced modelling</a>, or <a href="contact.html?service=advanced-modelling">request a quote</a> with a short description of your model.</p>
+
+<ol class="refs">
+<li>Baron RM, Kenny DA. The moderator-mediator variable distinction in social psychological research: conceptual, strategic, and statistical considerations. <i>J Pers Soc Psychol</i>. 1986;51(6):1173–82. <a href="https://doi.org/10.1037//0022-3514.51.6.1173" target="_blank" rel="noopener">doi:10.1037//0022-3514.51.6.1173</a></li>
+<li>Preacher KJ, Hayes AF. SPSS and SAS procedures for estimating indirect effects in simple mediation models. <i>Behav Res Methods Instrum Comput</i>. 2004;36(4):717–31. <a href="https://doi.org/10.3758/bf03206553" target="_blank" rel="noopener">doi:10.3758/bf03206553</a></li>
+<li>Preacher KJ, Hayes AF. Asymptotic and resampling strategies for assessing and comparing indirect effects in multiple mediator models. <i>Behav Res Methods</i>. 2008;40(3):879–91. <a href="https://doi.org/10.3758/brm.40.3.879" target="_blank" rel="noopener">doi:10.3758/brm.40.3.879</a></li>
+</ol>
+</article>
+</div></section>
+<section class="ctaband" aria-label="Request a consultation"><div class="wrap">
+<div><h2>Have a dataset or a revision waiting?</h2><p>Tell us about your project. You will receive a written scope and a fixed quote before any work begins.</p></div>
+<div class="cta"><a class="btn btn-primary" href="contact.html">Request a Consultation <span class="arr">→</span></a><a class="btn btn-ghost" href="services.html">Explore Services</a></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+<div><b style="font-family:'Crimson Pro',serif;font-size:20px;color:var(--ink)">BeyondP Research Studio</b><br>Research analytics &amp; scientific publication support · Remote, worldwide<br>© 2026 BeyondP Research Studio</div>
+<nav class="fnav" aria-label="Footer"><a href="index.html">Home</a><a href="services.html">Services</a><a href="portfolio.html">Portfolio</a><a href="about.html">About</a><a href="process.html">How it works</a><a href="insights.html">Insights</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav>
+</div></footer>
+<script src="assets/main.js"></script>
+</body>
+</html>
