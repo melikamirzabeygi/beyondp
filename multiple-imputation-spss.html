@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multiple Imputation in SPSS: Steps and Reporting | BeyondP</title>
+<meta name="description" content="Run multiple imputation in SPSS step by step: check missing patterns, set up the imputation model, read pooled results and report it with a Methods template.">
+<link rel="canonical" href="https://melikamirzabeygi.github.io/beyondp/multiple-imputation-spss.html">
+<meta name="theme-color" content="#0f3d34">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BeyondP Research Studio">
+<meta property="og:title" content="Multiple Imputation in SPSS: Steps and Reporting">
+<meta property="og:description" content="Run multiple imputation in SPSS step by step: check missing patterns, set up the imputation model, read pooled results and report it with a Methods template.">
+<meta property="og:url" content="https://melikamirzabeygi.github.io/beyondp/multiple-imputation-spss.html">
+<meta property="og:image" content="https://melikamirzabeygi.github.io/beyondp/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Multiple Imputation in SPSS: Steps and Reporting">
+<meta name="twitter:description" content="Run multiple imputation in SPSS step by step: check missing patterns, set up the imputation model, read pooled results and report it with a Methods template.">
+<meta name="twitter:image" content="https://melikamirzabeygi.github.io/beyondp/assets/og.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,500;0,600;0,700;1,500&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json" id="bp-schema">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "Multiple imputation in SPSS: step-by-step guide and how to report it", "description": "Run multiple imputation in SPSS step by step: check missing patterns, set up the imputation model, read pooled results and report it with a Methods template.", "image": "https://melikamirzabeygi.github.io/beyondp/assets/og.png", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://melikamirzabeygi.github.io/beyondp/#founder", "name": "Melika Mirzabeygi", "url": "https://melikamirzabeygi.github.io/beyondp/about.html"}, "publisher": {"@type": "Organization", "name": "BeyondP Research Studio"}, "mainEntityOfPage": "https://melikamirzabeygi.github.io/beyondp/multiple-imputation-spss.html"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many imputations do I need in SPSS?", "acceptedAnswer": {"@type": "Answer", "text": "The SPSS default is 5. For a thesis or manuscript, 20 or more is a safer choice because it makes the pooled results more stable between runs. With modern computers the extra time is small."}}, {"@type": "Question", "name": "Should I impute the dependent variable?", "acceptedAnswer": {"@type": "Answer", "text": "The outcome must be included in the imputation model as a predictor of the other missing values. Whether to keep imputed outcome values in the final analysis is debated; if you do, say so and report the complete-case result alongside."}}, {"@type": "Question", "name": "Can I impute scale items or only total scores?", "acceptedAnswer": {"@type": "Answer", "text": "Both are possible. Imputing items keeps more information but makes the model much larger; imputing total scores is simpler and common when whole questionnaires are missing. State your choice in the Methods."}}, {"@type": "Question", "name": "Why does SPSS not show a pooled result for my procedure?", "acceptedAnswer": {"@type": "Answer", "text": "Not every procedure supports pooling. Check that the imputed dataset is active and that the procedure has the multiple imputation icon. For unsupported statistics, pool them by hand with Rubin's rules."}}, {"@type": "Question", "name": "Is mean substitution acceptable instead?", "acceptedAnswer": {"@type": "Answer", "text": "Generally no. Replacing missing values with the mean ignores the uncertainty about what the values would have been, so standard errors are too small and associations are distorted."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://melikamirzabeygi.github.io/beyondp/"}, {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://melikamirzabeygi.github.io/beyondp/insights.html"}, {"@type": "ListItem", "position": 3, "name": "Multiple imputation in SPSS: step-by-step guide and how to report it", "item": "https://melikamirzabeygi.github.io/beyondp/multiple-imputation-spss.html"}]}]}</script>
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav"><div class="wrap">
+<a href="index.html" class="logo"><span class="mark" aria-hidden="true">p</span>BeyondP</a>
+<nav aria-label="Main"><ul id="menu"><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="about.html">About</a></li><li><a href="process.html">How it works</a></li><li><a href="insights.html" aria-current="page">Insights</a></li></ul></nav>
+<div class="navr"><a class="btn btn-primary" href="contact.html">Request a Quote</a><button class="menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button></div>
+</div></header>
+
+<main id="main">
+<section class="phero"><div class="wrap">
+<div class="crumbs"><a href="index.html">Home</a> / <a href="insights.html">Insights</a> / Multiple imputation in SPSS</div>
+<span class="kicker">Analysis · SPSS</span><h1>Multiple imputation in SPSS: step-by-step guide and how to report it</h1><p class="lede">December 2026 · 10 min read · Melika Mirzabeygi</p>
+</div></section>
+<section style="border-top:0;padding-top:48px"><div class="wrap">
+<article class="article">
+<p>Multiple imputation in SPSS replaces each missing value with several plausible values, creates several completed copies of your dataset, runs your analysis on each copy and then combines the results into one set of estimates. SPSS does the combining (pooling) for many common procedures, including linear and logistic regression, t-tests and ANOVA. The two menu items you need are <i>Analyze → Multiple Imputation → Analyze Patterns</i> and <i>Analyze → Multiple Imputation → Impute Missing Data Values</i>.</p>
+<p>This guide covers when multiple imputation is appropriate, the SPSS steps, how to read the pooled output, how pooling works, and a checklist and Methods template for reporting it in a thesis or manuscript. The worked example uses invented numbers and is labelled as such.</p>
+
+<h2>When multiple imputation is the right tool</h2>
+<p>By default, most SPSS procedures use listwise deletion: a participant with a missing value on any variable in the model is dropped. That is a complete-case analysis. It is unbiased only under fairly strict conditions, and it always throws away information from the participants you lose.</p>
+<p>Multiple imputation relies on a different assumption, <b>missing at random (MAR)</b>: the chance that a value is missing can depend on other things you measured, but not on the missing value itself once those are taken into account. Sterne and colleagues stress that MAR is an assumption you justify, not something the data can prove, and that imputation only reduces bias if the imputation model includes the variables that predict missingness [1].</p>
+<p>In practice, multiple imputation is worth considering when:</p>
+<ul>
+<li>more than a handful of cases would be lost to listwise deletion;</li>
+<li>you have auxiliary variables (for example baseline scores, demographics or site) that are related to the missing values or to whether they are missing;</li>
+<li>a reviewer has asked how missing data were handled, which is common in clinical and mental-health journals.</li>
+</ul>
+<p>It is not a fix for data that are missing because of the value itself (missing not at random), such as people with the most severe symptoms skipping the symptom scale. In that case, report a sensitivity analysis and discuss the limitation.</p>
+
+<h2>Before you impute: three checks</h2>
+<ol>
+<li><b>Look at the pattern.</b> Run <i>Analyze → Multiple Imputation → Analyze Patterns</i>. It summarises how many variables, cases and values are missing and which combinations of variables tend to be missing together.</li>
+<li><b>Compare complete and incomplete cases.</b> Cross-tabulate or compare means of key baseline variables between participants with and without missing values. Differences tell you which variables belong in the imputation model, and the table itself is something reviewers ask for [1].</li>
+<li><b>Clean the data first.</b> Code missing values consistently (no "99" left as a real value), check ranges and set the measurement level of each variable correctly, because SPSS uses it to choose how to impute. Our <a href="https://melikamirzabeygi.github.io/blog/data-prep-checklist/" hreflang="fa">data preparation checklist</a> (in Persian) covers this step.</li>
+</ol>
+
+<h2>Step-by-step: multiple imputation in SPSS</h2>
+<ol>
+<li>Set a random seed so the imputation can be reproduced: <i>Transform → Random Number Generators → Set Starting Point</i>, then choose a fixed value.</li>
+<li>Open <i>Analyze → Multiple Imputation → Impute Missing Data Values</i>.</li>
+<li>Move every variable that should be in the imputation model to the <b>Variables in Model</b> box. That includes the variables with missing values, the outcome, every predictor and covariate in your analysis model, and useful auxiliary variables.</li>
+<li>Set the <b>number of imputations</b>. The SPSS default is 5. Sterne and colleagues note that five can be enough in theory but that a larger number, at least 20, reduces the run-to-run variability of the results [1].</li>
+<li>Under <b>Create a new dataset</b>, give the imputed dataset a name. Save it as a separate file later; never overwrite the raw data.</li>
+<li>On the <b>Method</b> tab, the automatic option lets SPSS choose; fully conditional specification (FCS, the chained-equations approach) is the usual choice for mixed continuous and categorical variables.</li>
+<li>On the <b>Constraints</b> tab, set minimum and maximum values (for example 0 and the scale maximum) and rounding for whole-number scores so imputed values stay in a realistic range.</li>
+<li>Click OK. The new dataset contains the original data plus one stacked copy per imputation, identified by the variable <code>Imputation_</code> (0 is the original data).</li>
+</ol>
+<div class="callout"><p><b>Include the outcome.</b> It feels circular, but leaving the outcome out of the imputation model weakens the estimated association between the incomplete predictors and the outcome [1]. Interactions and non-linear terms in your analysis model should also be reflected in the imputation model.</p></div>
+
+<h2>Running the analysis and reading the pooled output</h2>
+<p>With the imputed dataset active, SPSS splits the file by <code>Imputation_</code>, so any procedure you run is repeated on each dataset. Procedures that support pooling are marked with a special icon in the menus; IBM's documentation lists, among others, descriptives, t-tests, one-way ANOVA, linear regression, binary logistic regression, linear mixed models and Cox regression [3].</p>
+<p>The output shows a block for the original data, one for each imputation and a final row labelled <b>Pooled</b>. Report the pooled row. For regression models it gives the pooled coefficient, its standard error, the test statistic, p-value and confidence interval, plus diagnostics such as the fraction of missing information.</p>
+
+<h2>How pooling works (Rubin's rules)</h2>
+<p>Rubin's rules combine the results of the m analyses [4]:</p>
+<ul>
+<li>The <b>pooled estimate</b> is the average of the m estimates.</li>
+<li>The <b>within-imputation variance</b> is the average of the m squared standard errors.</li>
+<li>The <b>between-imputation variance</b> is the variance of the m estimates around their average.</li>
+<li>The <b>total variance</b> is the within-imputation variance plus (1 + 1/m) times the between-imputation variance. Its square root is the pooled standard error.</li>
+</ul>
+<p>The between-imputation part is what a single imputation ignores. That is why single imputation (for example replacing missing values with the mean) gives standard errors that are too small and p-values that are too optimistic.</p>
+
+<h2>Worked example (illustrative numbers)</h2>
+<p>Suppose a study of 300 outpatients tests whether loneliness predicts depressive symptoms, adjusting for age and sex. Loneliness is missing for 36 participants (12%) and the depression score for 18 (6%); 48 participants (16%) have at least one missing value. Listwise deletion would leave 252.</p>
+<p>The imputation model includes depression, loneliness, age, sex, baseline anxiety and clinic. Twenty datasets are imputed. The regression is run on the imputed data and SPSS reports the pooled result (invented for illustration):</p>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:.95em">
+<thead><tr><th style="border-bottom:1px solid rgba(0,0,0,.12);padding:8px 10px;text-align:left">Analysis</th><th style="border-bottom:1px solid rgba(0,0,0,.12);padding:8px 10px;text-align:left">n</th><th style="border-bottom:1px solid rgba(0,0,0,.12);padding:8px 10px;text-align:left">B for loneliness</th><th style="border-bottom:1px solid rgba(0,0,0,.12);padding:8px 10px;text-align:left">95% CI</th></tr></thead>
+<tbody>
+<tr><td style="border-bottom:1px solid rgba(0,0,0,.12);padding:8px 10px;text-align:left">Complete cases</td><td style="border-bottom:1px solid rgba(0,0,0,.12);padding:8px 10px;text-align:left">252</td><td style="border-bottom:1px solid rgba(0,0,0,.12);padding:8px 10px;text-align:left">0.31</td><td style="border-bottom:1px solid rgba(0,0,0,.12);padding:8px 10px;text-align:left">0.17 to 0.45</td></tr>
+<tr><td style="border-bottom:1px solid rgba(0,0,0,.12);padding:8px 10px;text-align:left">Multiple imputation (m = 20), pooled</td><td style="border-bottom:1px solid rgba(0,0,0,.12);padding:8px 10px;text-align:left">300</td><td style="border-bottom:1px solid rgba(0,0,0,.12);padding:8px 10px;text-align:left">0.34</td><td style="border-bottom:1px solid rgba(0,0,0,.12);padding:8px 10px;text-align:left">0.21 to 0.47</td></tr>
+</tbody>
+</table></div>
+<p>The two estimates are close, which is reassuring, and the interval is a little narrower with imputation because no participants were discarded. If they had differed noticeably, the Discussion would need to explain why.</p>
+
+<h2>How to report multiple imputation: checklist</h2>
+<p>Sterne and colleagues set out reporting guidelines for analyses affected by missing data in the BMJ [1]. Based on it, your Methods and Results should state:</p>
+<ul>
+<li>the number of missing values for each variable, or the number of complete cases, and reasons for missingness if known;</li>
+<li>whether participants with and without missing data differed on key variables;</li>
+<li>the assumption made (MAR) and why it is plausible given the variables in the imputation model;</li>
+<li>the software and method (for example SPSS, fully conditional specification), the number of imputed datasets and the variables in the imputation model, including how categorical and skewed variables were handled;</li>
+<li>the complete-case results for comparison, with any important differences explained;</li>
+<li>any sensitivity analysis for departures from MAR.</li>
+</ul>
+<p>White, Royston and Wood give further practical guidance on specifying the imputation model and on handling skewed and categorical variables [2].</p>
+
+<h2>Methods template you can adapt</h2>
+<div class="callout"><p><i>"Of 300 participants, 48 (16%) had missing data on at least one analysis variable. Participants with missing data did not differ from those with complete data in age, sex or baseline anxiety (Supplementary Table S1). Assuming data were missing at random, we used multiple imputation by fully conditional specification in SPSS (version XX) to create 20 imputed datasets. The imputation model included all variables in the analysis model, including the outcome, and baseline anxiety and clinic as auxiliary variables; imputed scale scores were constrained to their possible range. Estimates were combined using Rubin's rules. Complete-case results are reported for comparison."</i> (Illustrative numbers; replace with your own.)</p></div>
+
+<p>Multiple imputation is not only a textbook method. It was one of the techniques used in the ARAS first-episode psychosis registry (about 700 patients, a multicentre collaboration with UMC Groningen), where BeyondP's founder worked as a research expert alongside regression and mediation models.</p>
+<p>Multiple imputation also matters for other models. If your hypothesis involves a mediator, see our guide to <a href="mediation-analysis-spss-process.html">mediation analysis with PROCESS Model 4</a>, and note that PROCESS itself drops incomplete cases. When interpreting the pooled effect, <a href="statistical-vs-clinical-significance.html">statistical vs clinical significance</a> explains how to judge whether it matters, and our guide to the <a href="minimal-clinically-important-difference.html">minimal clinically important difference</a> shows how to set that threshold.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>How many imputations do I need in SPSS?</h3>
+<p>The SPSS default is 5. For a thesis or manuscript, 20 or more is a safer choice because it makes the pooled results more stable between runs [1]. With modern computers the extra time is small.</p>
+<h3>Should I impute the dependent variable?</h3>
+<p>The outcome must be included in the imputation model as a predictor of the other missing values [1]. Whether to keep imputed outcome values in the final analysis is debated; if you do, say so and report the complete-case result alongside.</p>
+<h3>Can I impute scale items or only total scores?</h3>
+<p>Both are possible. Imputing items keeps more information but makes the model much larger; imputing total scores is simpler and common when whole questionnaires are missing. State your choice in the Methods.</p>
+<h3>Why does SPSS not show a pooled result for my procedure?</h3>
+<p>Not every procedure supports pooling. Check that the imputed dataset is active and that the procedure has the multiple imputation icon. For unsupported statistics, pool them by hand with Rubin's rules [4].</p>
+<h3>Is mean substitution acceptable instead?</h3>
+<p>Generally no. Replacing missing values with the mean ignores the uncertainty about what the values would have been, so standard errors are too small and associations are distorted.</p>
+
+<h2>Need help with missing data?</h2>
+<p>If a reviewer has questioned your missing-data handling, or you want the imputation and pooled analysis done and written up, BeyondP offers <a href="services.html">statistical analysis from $250 and advanced modelling from $500</a>. You can also <a href="contact.html?service=statistical-analysis">request a quote</a> with a short description of your dataset.</p>
+
+<ol class="refs">
+<li>Sterne JAC, White IR, Carlin JB, Spratt M, Royston P, Kenward MG, Wood AM, Carpenter JR. Multiple imputation for missing data in epidemiological and clinical research: potential and pitfalls. <i>BMJ</i>. 2009;338:b2393. <a href="https://doi.org/10.1136/bmj.b2393" target="_blank" rel="noopener">doi:10.1136/bmj.b2393</a></li>
+<li>White IR, Royston P, Wood AM. Multiple imputation using chained equations: issues and guidance for practice. <i>Stat Med</i>. 2011;30(4):377–99. <a href="https://doi.org/10.1002/sim.4067" target="_blank" rel="noopener">doi:10.1002/sim.4067</a></li>
+<li>IBM. <a href="https://www.ibm.com/support/knowledgecenter/SSLVMB_23.0.0/spss/mva/mi_analysis.html" target="_blank" rel="noopener">Analyzing multiple imputation data</a>. IBM SPSS Statistics documentation.</li>
+<li>Rubin DB. <i>Multiple Imputation for Nonresponse in Surveys</i>. New York: Wiley; 1987.</li>
+</ol>
+</article>
+</div></section>
+<section class="ctaband" aria-label="Request a consultation"><div class="wrap">
+<div><h2>Have a dataset or a revision waiting?</h2><p>Tell us about your project. You will receive a written scope and a fixed quote before any work begins.</p></div>
+<div class="cta"><a class="btn btn-primary" href="contact.html">Request a Consultation <span class="arr">→</span></a><a class="btn btn-ghost" href="services.html">Explore Services</a></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+<div><b style="font-family:'Crimson Pro',serif;font-size:20px;color:var(--ink)">BeyondP Research Studio</b><br>Research analytics &amp; scientific publication support · Remote, worldwide<br>© 2026 BeyondP Research Studio</div>
+<nav class="fnav" aria-label="Footer"><a href="index.html">Home</a><a href="services.html">Services</a><a href="portfolio.html">Portfolio</a><a href="about.html">About</a><a href="process.html">How it works</a><a href="insights.html">Insights</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav>
+</div></footer>
+<script src="assets/main.js"></script>
+</body>
+</html>
