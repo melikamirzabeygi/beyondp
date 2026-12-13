@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample Size Calculation for a Clinical Trial | BeyondP</title>
+<meta name="description" content="Sample size calculation for a clinical trial step by step: the five inputs, worked continuous and binary examples, drop-out and ANCOVA adjustments, G*Power.">
+<link rel="canonical" href="https://melikamirzabeygi.github.io/beyondp/sample-size-calculation-clinical-trial.html">
+<meta name="theme-color" content="#0f3d34">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BeyondP Research Studio">
+<meta property="og:title" content="Sample Size Calculation for a Clinical Trial">
+<meta property="og:description" content="Sample size calculation for a clinical trial step by step: the five inputs, worked continuous and binary examples, drop-out and ANCOVA adjustments, G*Power.">
+<meta property="og:url" content="https://melikamirzabeygi.github.io/beyondp/sample-size-calculation-clinical-trial.html">
+<meta property="og:image" content="https://melikamirzabeygi.github.io/beyondp/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sample Size Calculation for a Clinical Trial">
+<meta name="twitter:description" content="Sample size calculation for a clinical trial step by step: the five inputs, worked continuous and binary examples, drop-out and ANCOVA adjustments, G*Power.">
+<meta name="twitter:image" content="https://melikamirzabeygi.github.io/beyondp/assets/og.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,500;0,600;0,700;1,500&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json" id="bp-schema">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "Sample size calculation for a clinical trial: formula, worked examples and reporting", "description": "Sample size calculation for a clinical trial step by step: the five inputs, worked continuous and binary examples, drop-out and ANCOVA adjustments, G*Power.", "image": "https://melikamirzabeygi.github.io/beyondp/assets/og.png", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://melikamirzabeygi.github.io/beyondp/#founder", "name": "Melika Mirzabeygi", "url": "https://melikamirzabeygi.github.io/beyondp/about.html"}, "publisher": {"@type": "Organization", "name": "BeyondP Research Studio"}, "mainEntityOfPage": "https://melikamirzabeygi.github.io/beyondp/sample-size-calculation-clinical-trial.html"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is 80% power enough for a clinical trial?", "acceptedAnswer": {"@type": "Answer", "text": "It is the conventional minimum. Many confirmatory trials use 90% because a 20% chance of missing a real, important effect is high when the trial is expensive or hard to repeat."}}, {"@type": "Question", "name": "Where do I get the standard deviation?", "acceptedAnswer": {"@type": "Answer", "text": "From published studies that used the same measure in a similar population and setting, or from your own pilot data. If estimates vary, show how the sample size changes across a plausible range of SDs."}}, {"@type": "Question", "name": "Can I use Cohen's d = 0.5 as my target difference?", "acceptedAnswer": {"@type": "Answer", "text": "You can compute with it, but justify it on the original scale and, where possible, link it to a clinically important difference. A bare \"medium effect\" is a common reason for reviewer queries."}}, {"@type": "Question", "name": "How should I handle more than one primary outcome?", "acceptedAnswer": {"@type": "Answer", "text": "Ideally choose one primary outcome. If there are several, the sample size usually has to account for multiplicity (for example, a smaller α for each), and the largest required size is used."}}, {"@type": "Question", "name": "Does a pilot trial need a sample size calculation?", "acceptedAnswer": {"@type": "Answer", "text": "A pilot trial is not powered to test effectiveness, but its size still needs a justification based on what it aims to estimate, such as recruitment rate or the SD for the main trial."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://melikamirzabeygi.github.io/beyondp/"}, {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://melikamirzabeygi.github.io/beyondp/insights.html"}, {"@type": "ListItem", "position": 3, "name": "Sample Size Calculation for a Clinical Trial", "item": "https://melikamirzabeygi.github.io/beyondp/sample-size-calculation-clinical-trial.html"}]}]}</script>
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav"><div class="wrap">
+<a href="index.html" class="logo"><span class="mark" aria-hidden="true">p</span>BeyondP</a>
+<nav aria-label="Main"><ul id="menu"><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="about.html">About</a></li><li><a href="process.html">How it works</a></li><li><a href="insights.html" aria-current="page">Insights</a></li></ul></nav>
+<div class="navr"><a class="btn btn-primary" href="contact.html">Request a Quote</a><button class="menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button></div>
+</div></header>
+
+<main id="main">
+<section class="phero"><div class="wrap">
+<div class="crumbs"><a href="index.html">Home</a> / <a href="insights.html">Insights</a> / Sample size calculation</div>
+<span class="kicker">Methods · Clinical trials</span><h1>Sample size calculation for a clinical trial: formula, worked examples and reporting</h1><p class="lede">December 2026 · 9 min read · Melika Mirzabeygi</p>
+</div></section>
+<section style="border-top:0;padding-top:48px"><div class="wrap">
+<article class="article">
+<p>A sample size calculation for a clinical trial answers one question: how many participants do you need so that, if the true difference between groups is as large as the one you care about, the trial has a high chance (usually 80% or 90%) of detecting it? For a two-arm trial with a continuous outcome you need five inputs: the target difference, the standard deviation of the outcome, the significance level, the power, and the allocation ratio. With those, the per-group size is roughly <i>n</i> = 2σ²(z<sub>1−α/2</sub> + z<sub>1−β</sub>)² / δ², before you add an allowance for drop-out.</p>
+<p>This guide walks through that formula with a worked example, shows the binary-outcome version, explains the two adjustments most often done wrong (drop-out and baseline adjustment), and ends with a reporting template that matches what CONSORT and the DELTA<sup>2</sup> guidance expect. All numbers in the examples are illustrative, not from a real trial.</p>
+
+<h2>The five inputs of a sample size calculation for a clinical trial</h2>
+<ul>
+<li><b>Target difference (δ).</b> The smallest difference between arms that would matter, or a realistic estimate of the effect. This is the input that drives the answer most, and the one reviewers question most.</li>
+<li><b>Variability (σ).</b> For a continuous outcome, the standard deviation of the outcome in the population you will recruit. For a binary outcome, the expected event proportion in the control arm.</li>
+<li><b>Significance level (α).</b> Usually 0.05, two-sided.</li>
+<li><b>Power (1−β).</b> The probability of detecting the target difference if it is real. 80% is the minimum most funders accept; 90% is common in confirmatory trials.</li>
+<li><b>Allocation ratio.</b> 1:1 is the most efficient for a fixed total. Unequal allocation needs a larger total sample.</li>
+</ul>
+<p>The DELTA<sup>2</sup> guidance, written by a large group of trial statisticians, puts most of its effort into the first input. It recommends that the target difference be one that is important to at least one stakeholder group (patients, clinicians, funders), realistic given prior evidence, or both, and that the method used to choose it be stated [1].</p>
+
+<h2>Choosing the target difference</h2>
+<p>There are three common sources, and they can be combined:</p>
+<ol>
+<li><b>An established minimal clinically important difference</b> for your outcome measure. If one exists, it is the most defensible choice for a patient-reported outcome. Our guide on <a href="minimal-clinically-important-difference.html">how to calculate the minimal clinically important difference</a> explains anchor- and distribution-based estimates.</li>
+<li><b>Pilot or previous trial data.</b> Useful for the standard deviation. Be careful about using a pilot trial's observed effect as the target difference: small pilots give very imprecise effect estimates.</li>
+<li><b>A standardised effect size</b> such as Cohen's d = 0.5. This is the weakest option on its own, because it says nothing about whether the difference matters to patients. If you use it, also state what it means on the original scale.</li>
+</ol>
+<p>The reason this matters goes beyond the formula. A trial powered for a difference that nobody would act on can produce a statistically significant but clinically empty result, the problem discussed in <a href="statistical-vs-clinical-significance.html">statistical vs. clinical significance</a>.</p>
+
+<h2>Worked example: continuous outcome</h2>
+<p><i>Illustrative example.</i> A two-arm trial compares a psychological intervention with usual care. The primary outcome is a depression rating scale at 12 weeks. You assume a standard deviation of 10 points (from earlier studies in a similar population) and choose a target difference of 5 points. That gives a standardised effect of d = 5/10 = 0.5. You plan a two-sided α of 0.05, 80% power and 1:1 allocation.</p>
+<p>Using the normal approximation:</p>
+<div class="callout"><p><i>n</i> per group = 2 × 10² × (1.96 + 0.84)² / 5² = 2 × 100 × 7.85 / 25 ≈ 62.8</p></div>
+<p>The exact calculation based on the t distribution, which is what G*Power and most software use, gives 64 per group (128 in total). The normal approximation is slightly low for small samples, so report the software result. At 90% power the same inputs give 86 per group.</p>
+
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:.95em">
+<thead><tr><th style="border-bottom:1px solid rgba(0,0,0,.12);padding:8px 10px;text-align:left">Scenario (d = 0.5, α = 0.05 two-sided)</th><th style="border-bottom:1px solid rgba(0,0,0,.12);padding:8px 10px;text-align:left">Per group</th><th style="border-bottom:1px solid rgba(0,0,0,.12);padding:8px 10px;text-align:left">Total</th></tr></thead>
+<tbody>
+<tr><td style="border-bottom:1px solid rgba(0,0,0,.12);padding:8px 10px;text-align:left">80% power, no allowance for drop-out</td><td style="border-bottom:1px solid rgba(0,0,0,.12);padding:8px 10px;text-align:left">64</td><td style="border-bottom:1px solid rgba(0,0,0,.12);padding:8px 10px;text-align:left">128</td></tr>
+<tr><td style="border-bottom:1px solid rgba(0,0,0,.12);padding:8px 10px;text-align:left">90% power, no allowance for drop-out</td><td style="border-bottom:1px solid rgba(0,0,0,.12);padding:8px 10px;text-align:left">86</td><td style="border-bottom:1px solid rgba(0,0,0,.12);padding:8px 10px;text-align:left">172</td></tr>
+<tr><td style="border-bottom:1px solid rgba(0,0,0,.12);padding:8px 10px;text-align:left">80% power, 15% drop-out (64 ÷ 0.85)</td><td style="border-bottom:1px solid rgba(0,0,0,.12);padding:8px 10px;text-align:left">76</td><td style="border-bottom:1px solid rgba(0,0,0,.12);padding:8px 10px;text-align:left">152</td></tr>
+<tr><td style="border-bottom:1px solid rgba(0,0,0,.12);padding:8px 10px;text-align:left">80% power, ANCOVA with baseline–outcome correlation 0.5</td><td style="border-bottom:1px solid rgba(0,0,0,.12);padding:8px 10px;text-align:left">48</td><td style="border-bottom:1px solid rgba(0,0,0,.12);padding:8px 10px;text-align:left">96</td></tr>
+<tr><td style="border-bottom:1px solid rgba(0,0,0,.12);padding:8px 10px;text-align:left">Same ANCOVA design, 15% drop-out (48 ÷ 0.85)</td><td style="border-bottom:1px solid rgba(0,0,0,.12);padding:8px 10px;text-align:left">57</td><td style="border-bottom:1px solid rgba(0,0,0,.12);padding:8px 10px;text-align:left">114</td></tr>
+</tbody>
+</table></div>
+
+<h2>Binary outcome version</h2>
+<p>For a binary outcome such as response or relapse, replace the variance term with the two expected proportions:</p>
+<div class="callout"><p><i>n</i> per group = (z<sub>1−α/2</sub> + z<sub>1−β</sub>)² × [p₁(1−p₁) + p₂(1−p₂)] / (p₁ − p₂)²</p></div>
+<p><i>Illustrative example.</i> If 40% of the control arm is expected to relapse and you want to detect a reduction to 25%, at 80% power and two-sided α = 0.05: 7.85 × (0.24 + 0.1875) / 0.0225 ≈ 149.1, so 150 per group before drop-out. Software that uses a continuity correction or an exact test will give a somewhat larger number. State which method you used.</p>
+<p>Notice how much larger this is than the continuous example. Dichotomising a continuous scale (for example, "responder" vs "non-responder") usually throws away information and inflates the sample size. If the scale is the real outcome, analyse it as continuous and report responder rates as a secondary result.</p>
+
+<h2>Adjusting for drop-out: divide, do not multiply</h2>
+<p>If you expect 15% of participants to provide no primary outcome, the common mistake is to multiply by 1.15. That gives 74 per group in our example, and after 15% loss you would have about 63 analysable participants, one short of the target. The correct adjustment divides by the proportion retained: 64 ÷ 0.85 = 75.3, rounded up to 76.</p>
+<p>Inflating for drop-out keeps power, but it does not remove bias from missing outcomes. You still need a plan for handling missing data in the analysis; our guide to <a href="multiple-imputation-spss.html">multiple imputation in SPSS</a> covers one widely used approach and how to report it.</p>
+
+<h2>Baseline adjustment can cut the sample size</h2>
+<p>Many trials measure the outcome at baseline and analyse the follow-up score with ANCOVA, adjusting for the baseline value. Borm, Fransen and Lemmens showed that if the correlation between baseline and follow-up scores is ρ, ANCOVA needs approximately (1 − ρ²) times the number of participants that a t-test on follow-up scores needs for the same power [2]. With ρ = 0.5, that is 0.75 × 64 = 48 per group.</p>
+<p>Two cautions. First, the correlation has to come from data similar to yours, and a value that is too optimistic leaves the trial underpowered. Second, the sample size method should match the planned primary analysis. If the protocol says ANCOVA, power it for ANCOVA, and say so.</p>
+
+<h2>Doing the calculation in G*Power</h2>
+<p>G*Power is free and covers t, F, χ² and z tests [3]. For the continuous example above:</p>
+<ol>
+<li>Test family: <i>t tests</i>. Statistical test: <i>Means: Difference between two independent means (two groups)</i>.</li>
+<li>Type of power analysis: <i>A priori: Compute required sample size</i>.</li>
+<li>Tails: two. Effect size d: 0.5 (or click <i>Determine</i> and enter the two means and the SD). α err prob: 0.05. Power: 0.80. Allocation ratio N2/N1: 1.</li>
+<li>Click <i>Calculate</i>. The output shows 64 per group, total 128, and the actual power reached.</li>
+</ol>
+<p>For a binary outcome, use <i>Exact → Proportions: Inequality, two independent groups (Fisher's exact test)</i> or the z-test option, and expect slightly different answers between them. For cluster-randomised, non-inferiority or repeated-measures designs, the simple formulas above do not apply; these need design-specific methods and usually a statistician.</p>
+
+<h2>How to report it (template)</h2>
+<p>CONSORT 2025, the current reporting guideline for randomised trials, asks authors to explain how the sample size was determined [4]. DELTA<sup>2</sup> recommends giving enough detail for a reader to reproduce the number: the target difference and how it was chosen, every other input, the software or formula, and the allowance for drop-out [1]. A sentence that covers all of this:</p>
+<div class="callout"><p><i>"We required 64 participants per group to detect a between-group difference of 5 points on the [scale] at 12 weeks (assumed SD 10, from [source]; standardised effect 0.5) with 80% power and a two-sided α of 0.05, using a two-sample t-test (G*Power 3.1). The 5-point difference corresponds to the published minimal clinically important difference for this scale [ref]. Allowing for 15% loss to follow-up, we will randomise 152 participants (76 per group)."</i></p></div>
+
+<h2>Common mistakes reviewers flag</h2>
+<ul>
+<li>Choosing the target difference after looking at what sample is affordable ("we can recruit 60, so we assumed d = 0.75").</li>
+<li>Giving the effect size without the SD or the original-scale difference, so nobody can check it.</li>
+<li>Powering for a t-test but planning a different primary analysis, or powering one outcome but naming another as primary.</li>
+<li>Multiplying by (1 + drop-out rate) instead of dividing by (1 − drop-out rate).</li>
+<li>Calling a calculation "post hoc power" after the trial. Power is a design quantity; after the trial, report the effect estimate and its confidence interval.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>Is 80% power enough for a clinical trial?</h3>
+<p>It is the conventional minimum. Many confirmatory trials use 90% because a 20% chance of missing a real, important effect is high when the trial is expensive or hard to repeat.</p>
+<h3>Where do I get the standard deviation?</h3>
+<p>From published studies that used the same measure in a similar population and setting, or from your own pilot data. If estimates vary, show how the sample size changes across a plausible range of SDs.</p>
+<h3>Can I use Cohen's d = 0.5 as my target difference?</h3>
+<p>You can compute with it, but justify it on the original scale and, where possible, link it to a clinically important difference. A bare "medium effect" is a common reason for reviewer queries.</p>
+<h3>How should I handle more than one primary outcome?</h3>
+<p>Ideally choose one primary outcome. If there are several, the sample size usually has to account for multiplicity (for example, a smaller α for each), and the largest required size is used.</p>
+<h3>Does a pilot trial need a sample size calculation?</h3>
+<p>A pilot trial is not powered to test effectiveness, but its size still needs a justification based on what it aims to estimate, such as recruitment rate or the SD for the main trial.</p>
+
+<h2>Need a sample size calculation for your protocol or grant?</h2>
+<p>BeyondP's <a href="services.html">study design and sample size service starts from $100</a>. You receive the calculation, a sensitivity table across plausible assumptions, and a ready-to-paste paragraph for your protocol or ethics application. <a href="contact.html?service=study-design">Request a quote</a> with your outcome measure and design.</p>
+
+<ol class="refs">
+<li>Cook JA, Julious SA, Sones W, et al. DELTA<sup>2</sup> guidance on choosing the target difference and undertaking and reporting the sample size calculation for a randomised controlled trial. <i>BMJ</i>. 2018;363:k3750. <a href="https://doi.org/10.1136/bmj.k3750" target="_blank" rel="noopener">doi:10.1136/bmj.k3750</a></li>
+<li>Borm GF, Fransen J, Lemmens WA. A simple sample size formula for analysis of covariance in randomized clinical trials. <i>J Clin Epidemiol</i>. 2007;60(12):1234–8. <a href="https://doi.org/10.1016/j.jclinepi.2007.02.006" target="_blank" rel="noopener">doi:10.1016/j.jclinepi.2007.02.006</a></li>
+<li>Faul F, Erdfelder E, Lang AG, Buchner A. G*Power 3: a flexible statistical power analysis program for the social, behavioral, and biomedical sciences. <i>Behav Res Methods</i>. 2007;39(2):175–91. <a href="https://doi.org/10.3758/bf03193146" target="_blank" rel="noopener">doi:10.3758/bf03193146</a></li>
+<li>Hopewell S, Chan AW, Collins GS, et al. CONSORT 2025 statement: updated guideline for reporting randomised trials. <i>BMJ</i>. 2025;389:e081123. <a href="https://doi.org/10.1136/bmj-2024-081123" target="_blank" rel="noopener">doi:10.1136/bmj-2024-081123</a></li>
+</ol>
+</article>
+</div></section>
+<section class="ctaband" aria-label="Request a consultation"><div class="wrap">
+<div><h2>Have a dataset or a revision waiting?</h2><p>Tell us about your project. You will receive a written scope and a fixed quote before any work begins.</p></div>
+<div class="cta"><a class="btn btn-primary" href="contact.html">Request a Consultation <span class="arr">→</span></a><a class="btn btn-ghost" href="services.html">Explore Services</a></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+<div><b style="font-family:'Crimson Pro',serif;font-size:20px;color:var(--ink)">BeyondP Research Studio</b><br>Research analytics &amp; scientific publication support · Remote, worldwide<br>© 2026 BeyondP Research Studio</div>
+<nav class="fnav" aria-label="Footer"><a href="index.html">Home</a><a href="services.html">Services</a><a href="portfolio.html">Portfolio</a><a href="about.html">About</a><a href="process.html">How it works</a><a href="insights.html">Insights</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav>
+</div></footer>
+<script src="assets/main.js"></script>
+</body>
+</html>
